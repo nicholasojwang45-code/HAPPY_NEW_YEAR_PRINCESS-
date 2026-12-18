@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Memories | Princess 2027</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+    <div id="petals-container"></div>
+    <div id="particles-container"></div>
+
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            PRINCESS<span>♥</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Open navigation">
+            ☰
+        </button>
+
+        <ul class="nav-links">
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="memories.html">Memories</a></li>
+            <li><a href="video.html">Our Video</a></li>
+            <li><a href="letter.html">Love Letter</a></li>
+            <li><a href="surprises.html">Surprises</a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- MEMORIES PAGE -->
+    <main class="page-content">
+
+        <div class="page-heading">
+
+            <h1>Our Beautiful Memories</h1>
+
+            <p>
+                Every picture tells a story.
+                Every moment deserves to be remembered. ♥
+            </p>
+
+        </div>
+
+
+        <!-- PHOTO GALLERY -->
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+
+                <img
+                    src="assets/images/photo1.jpg"
+                    alt="Our special memory one"
+                    class="gallery-photo"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="assets/images/photo2.jpg"
+                    alt="Our special memory two"
+                    class="gallery-photo"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="assets/images/photo3.jpg"
+                    alt="Our special memory three"
+                    class="gallery-photo"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="assets/images/photo4.jpg"
+                    alt="A beautiful picture of Princess"
+                    class="gallery-photo"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="assets/images/photo5.jpg"
+                    alt="Another beautiful memory"
+                    class="gallery-photo"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="assets/images/photo2.jpg"
+                    alt="A moment to remember"
+                    class="gallery-photo"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- MEMORY MESSAGE -->
+        <div class="glass-card"
+             style="text-align:center; margin-top:45px;">
+
+            <h2 style="
+                font-family:'Cormorant Garamond',serif;
+                font-size:2.5rem;
+                color:var(--light-gold);
+                margin-bottom:15px;
+            ">
+
+                Moments Become Memories
+
+            </h2>
+
+            <p style="
+                color:var(--muted);
+                line-height:2;
+            ">
+
+                Some moments pass, but the happiness they bring
+                stays in our hearts. Here's to creating even
+                more beautiful memories in 2027.
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- MUSIC PLAYER -->
+    <div style="
+        position:fixed;
+        bottom:20px;
+        right:20px;
+        z-index:1100;
+    ">
+
+        <audio id="backgroundMusic" loop>
+            <source src="assets/music/love-song.mp3" type="audio/mpeg">
+        </audio>
+
+        <button id="musicButton" class="btn">
+            ♫ Play Music
+        </button>
+
+    </div>
+
+
+    <!-- IMAGE VIEWER -->
+    <div id="imageViewer" style="
+        display:none;
+        position:fixed;
+        inset:0;
+        z-index:2000;
+        background:rgba(0,0,0,0.95);
+        align-items:center;
+        justify-content:center;
+        padding:25px;
+    ">
+
+        <button id="closeViewer" style="
+            position:absolute;
+            top:25px;
+            right:30px;
+            color:white;
+            background:none;
+            border:none;
+            font-size:40px;
+            cursor:pointer;
+        ">
+            &times;
+        </button>
+
+        <img id="viewerImage" src="" alt="Enlarged memory" style="
+            max-width:95%;
+            max-height:85vh;
+            object-fit:contain;
+            border:2px solid var(--gold);
+            border-radius:12px;
+            box-shadow:0 0 35px rgba(230,57,89,0.3);
+        ">
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        Made with <span>♥</span> for Princess.
+
+        <p style="margin-top:8px;">
+            Our memories, our story, our beautiful moments.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+
+    <!-- GALLERY IMAGE VIEWER SCRIPT -->
+    <script>
+
+        const galleryPhotos =
+            document.querySelectorAll(".gallery-photo");
+
+        const imageViewer =
+            document.getElementById("imageViewer");
+
+        const viewerImage =
+            document.getElementById("viewerImage");
+
+        const closeViewer =
+            document.getElementById("closeViewer");
+
+
+        galleryPhotos.forEach(photo => {
+
+            photo.addEventListener("click", function () {
+
+                viewerImage.src = this.src;
+
+                imageViewer.style.display = "flex";
+
+            });
+
+        });
+
+
+        closeViewer.addEventListener("click", function () {
+
+            imageViewer.style.display = "none";
+
+        });
+
+
+        imageViewer.addEventListener("click", function (event) {
+
+            if (event.target === imageViewer) {
+
+                imageViewer.style.display = "none";
+
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                imageViewer.style.display = "none";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

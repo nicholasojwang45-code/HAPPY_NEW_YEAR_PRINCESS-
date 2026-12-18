@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Special Surprises | Princess 2027</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+    <div id="petals-container"></div>
+    <div id="particles-container"></div>
+
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            PRINCESS<span>♥</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Open navigation">
+            ☰
+        </button>
+
+        <ul class="nav-links">
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="memories.html">Memories</a></li>
+            <li><a href="video.html">Our Video</a></li>
+            <li><a href="letter.html">Love Letter</a></li>
+            <li><a href="surprises.html">Surprises</a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- SURPRISES PAGE -->
+    <main class="page-content">
+
+        <div class="page-heading">
+
+            <h1>Your Special Surprises</h1>
+
+            <p>
+                A few little surprises prepared with lots of love. ♥
+            </p>
+
+        </div>
+
+
+        <!-- BLOOMING ROSES -->
+        <section class="glass-card"
+                 style="text-align:center; margin-bottom:30px;">
+
+            <div style="font-size:4rem;" id="flowerDisplay">
+                🌹
+            </div>
+
+            <h2 style="
+                font-family:'Cormorant Garamond',serif;
+                color:var(--light-gold);
+                font-size:2.5rem;
+                margin:15px 0;
+            ">
+
+                A Garden For You
+
+            </h2>
+
+            <p style="
+                color:var(--muted);
+                margin-bottom:22px;
+            ">
+
+                Every flower represents a reason to smile.
+
+            </p>
+
+            <button class="btn" id="bloomButton">
+                Bloom A Rose 🌹
+            </button>
+
+            <p id="flowerMessage"
+               style="
+                    color:var(--gold);
+                    margin-top:20px;
+                    min-height:25px;
+               ">
+
+            </p>
+
+        </section>
+
+
+        <!-- HIDDEN MESSAGES -->
+        <section class="surprise-grid">
+
+            <div class="glass-card surprise-card">
+
+                <div class="icon">💌</div>
+
+                <h2>A Little Secret</h2>
+
+                <p id="secretMessage">
+
+                    There is something special waiting for you.
+
+                </p>
+
+                <button class="btn" id="secretButton">
+                    Reveal Message
+                </button>
+
+            </div>
+
+
+            <div class="glass-card surprise-card">
+
+                <div class="icon">✨</div>
+
+                <h2>A Wish For You</h2>
+
+                <p id="wishMessage">
+
+                    Your beautiful wishes are waiting to be revealed.
+
+                </p>
+
+                <button class="btn" id="wishButton">
+                    Reveal My Wish
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL SURPRISE -->
+        <section class="glass-card"
+                 style="
+                    text-align:center;
+                    margin-top:35px;
+                    padding:45px 25px;
+                 ">
+
+            <div style="font-size:3rem;">
+                🎆
+            </div>
+
+            <h2 style="
+                font-family:'Cormorant Garamond',serif;
+                font-size:3rem;
+                color:var(--light-gold);
+                margin:15px 0;
+            ">
+
+                One Last Surprise
+
+            </h2>
+
+            <p style="
+                color:var(--muted);
+                line-height:2;
+                margin-bottom:25px;
+            ">
+
+                Princess, are you ready for one final message
+                before we welcome this beautiful new year?
+
+            </p>
+
+            <button class="btn" id="finalButton">
+                Open Your Final Surprise ❤️
+            </button>
+
+
+            <div id="finalMessage"
+                 style="
+                    display:none;
+                    margin-top:30px;
+                 ">
+
+                <h2 style="
+                    font-family:'Cormorant Garamond',serif;
+                    color:var(--rose);
+                    font-size:2.8rem;
+                ">
+
+                    Happy New Year 2027, Princess! ❤️
+
+                </h2>
+
+                <p style="
+                    color:var(--white);
+                    line-height:2;
+                    margin-top:15px;
+                ">
+
+                    May your year shine brighter than a thousand stars.
+                    May your dreams grow, your smile never fade and
+                    your heart always find reasons to be happy.
+
+                    You deserve the very best.
+
+                </p>
+
+                <div style="
+                    font-size:3rem;
+                    margin-top:20px;
+                ">
+
+                    🌹 ❤️ ✨ 🎆
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================= -->
+<!-- NEW YEAR WISHES FOR NICHOLAS -->
+<!-- ============================= -->
+
+<section class="glass-card wish-form-card">
+
+    <h2>A Wish From You 💌</h2>
+
+    <p>
+        Princess, I would love to hear your beautiful wishes,
+        dreams and hopes for us in 2027.
+    </p>
+
+    <form id="wishForm">
+
+        <textarea
+            id="princessWish"
+            placeholder="Write your lovely wishes for 2027 here..."
+            required
+        ></textarea>
+
+        <button type="submit" class="btn">
+            Send My Wishes ❤️
+        </button>
+
+    </form>
+
+</section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        Made with <span>♥</span> for Princess.
+
+        <p style="margin-top:8px;">
+            Forever worth celebrating.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+
+    <!-- SURPRISE INTERACTIONS -->
+    <script>
+
+        // BLOOMING ROSES
+
+        const bloomButton =
+            document.getElementById("bloomButton");
+
+        const flowerDisplay =
+            document.getElementById("flowerDisplay");
+
+        const flowerMessage =
+            document.getElementById("flowerMessage");
+
+        let flowerCount = 1;
+
+        bloomButton.addEventListener("click", function () {
+
+            flowerCount++;
+
+            flowerDisplay.textContent += " 🌹";
+
+            flowerDisplay.style.animation = "none";
+
+            void flowerDisplay.offsetWidth;
+
+            flowerDisplay.style.animation = "fadeIn 0.8s ease";
+
+            flowerMessage.textContent =
+                flowerCount + " roses for someone truly special. ❤️";
+
+        });
+
+
+        // SECRET MESSAGE
+
+        const secretButton =
+            document.getElementById("secretButton");
+
+        const secretMessage =
+            document.getElementById("secretMessage");
+
+        secretButton.addEventListener("click", function () {
+
+            secretMessage.textContent =
+                "If I could choose one beautiful thing to carry into 2027, it would be more moments filled with your smile. ❤️";
+
+            secretButton.textContent = "Message Revealed ♥";
+
+        });
+
+
+        // NEW YEAR WISH
+
+        const wishButton =
+            document.getElementById("wishButton");
+
+        const wishMessage =
+            document.getElementById("wishMessage");
+
+        wishButton.addEventListener("click", function () {
+
+            wishMessage.textContent =
+                "May every sunrise bring you hope, every challenge make you stronger and every day give you a reason to smile. ✨";
+
+            wishButton.textContent = "A Wish Just For You ♥";
+
+        });
+
+
+        // FINAL SURPRISE
+
+        const finalButton =
+            document.getElementById("finalButton");
+
+        const finalMessage =
+            document.getElementById("finalMessage");
+
+        finalButton.addEventListener("click", function () {
+
+            finalMessage.style.display = "block";
+
+            finalMessage.classList.add("fade-in");
+
+            finalButton.textContent = "Surprise Opened ❤️";
+
+            finalMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
